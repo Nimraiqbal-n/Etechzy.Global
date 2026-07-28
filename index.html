@@ -333,12 +333,12 @@ p { margin: 0; }
 .cube-face {
   position: absolute;
   width: 160px; height: 160px;
-  border: 1px solid rgba(77,116,184,0.25);
-  background: rgba(77,116,184,0.04);
+  border: 1px solid rgba(28,43,107,0.3);
+  background: rgba(28,43,107,0.05);
   backdrop-filter: blur(4px);
   display: flex; align-items: center; justify-content: center;
 }
-.cube-face svg { opacity: 0.5; }
+.cube-face svg { opacity: 0.55; }
 .face-front  { transform: translateZ(80px); }
 .face-back   { transform: rotateY(180deg) translateZ(80px); }
 .face-right  { transform: rotateY(90deg) translateZ(80px); }
@@ -352,7 +352,7 @@ p { margin: 0; }
   top: 50%; left: 50%;
   width: 280px; height: 280px;
   margin: -140px 0 0 -140px;
-  border: 1px solid rgba(169,196,232,0.15);
+  border: 1px solid rgba(63,90,209,0.18);
   border-radius: 50%;
   animation: ringRotate 8s linear infinite;
   transform-style: preserve-3d;
@@ -361,11 +361,11 @@ p { margin: 0; }
   content: '';
   position: absolute;
   width: 10px; height: 10px;
-  background: var(--cyan);
+  background: #1c2b6b;
   border-radius: 50%;
   top: -5px; left: 50%;
   margin-left: -5px;
-  box-shadow: 0 0 12px var(--cyan);
+  box-shadow: 0 0 12px #1c2b6b;
 }
 @keyframes ringRotate {
   from { transform: rotateZ(0deg) rotateX(70deg); }
@@ -376,7 +376,7 @@ p { margin: 0; }
   top: 50%; left: 50%;
   width: 220px; height: 220px;
   margin: -110px 0 0 -110px;
-  border: 1px solid rgba(77,116,184,0.12);
+  border: 1px solid rgba(28,43,107,0.15);
   border-radius: 50%;
   animation: ringRotate2 11s linear infinite reverse;
   transform-style: preserve-3d;
@@ -385,11 +385,11 @@ p { margin: 0; }
   content: '';
   position: absolute;
   width: 8px; height: 8px;
-  background: #4d74b8;
+  background: #3f5ad1;
   border-radius: 50%;
   top: -4px; left: 50%;
   margin-left: -4px;
-  box-shadow: 0 0 10px #4d74b8;
+  box-shadow: 0 0 10px #3f5ad1;
 }
 @keyframes ringRotate2 {
   from { transform: rotateZ(0deg) rotateX(60deg); }
@@ -597,57 +597,136 @@ p { margin: 0; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
 
 /* ============================================
-   SERVICES
+   SERVICES CAROUSEL
 ============================================ */
 .services { background: linear-gradient(to bottom, transparent, rgba(238,242,249,0.6)); }
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+
+.services-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.service-card {
+.carousel-viewport {
+  flex: 1;
+  overflow: hidden;
+  padding: 40px 0 56px;
+}
+.carousel-track {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  width: max-content;
+  transition: transform .55s var(--ease-smooth);
+  will-change: transform;
+}
+.carousel-card {
+  flex: 0 0 300px;
+  width: 300px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 36px 30px;
+  overflow: hidden;
+  cursor: pointer;
+  transform: scale(0.8);
+  opacity: 0.35;
+  filter: blur(2px);
+  transition: transform .55s var(--ease-smooth), opacity .55s var(--ease-smooth), filter .55s var(--ease-smooth), box-shadow .55s var(--ease-smooth);
+}
+.carousel-card.is-adjacent { transform: scale(0.92); opacity: 0.75; filter: blur(0.5px); }
+.carousel-card.is-active {
+  transform: scale(1.08);
+  opacity: 1;
+  filter: blur(0);
+  cursor: default;
+  box-shadow: 0 30px 80px -18px rgba(47,90,163,0.28);
+  border-color: rgba(169,196,232,0.35);
+  z-index: 3;
+}
+.carousel-cover {
+  height: 168px;
   position: relative;
   overflow: hidden;
-  transition: all .4s var(--ease-smooth);
-  cursor: default;
-}
-.service-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--grad-main);
-  transform: scaleX(0);
-  transition: transform .4s var(--ease-smooth);
-  transform-origin: left;
-}
-.service-card:hover { border-color: rgba(169,196,232,0.2); transform: translateY(-6px); box-shadow: 0 24px 60px -20px rgba(77,116,184,0.2); }
-.service-card:hover::before { transform: scaleX(1); }
-.service-icon {
-  width: 52px; height: 52px;
-  border-radius: 14px;
-  background: rgba(77,116,184,0.08);
-  border: 1px solid rgba(77,116,184,0.15);
   display: flex; align-items: center; justify-content: center;
-  color: var(--cyan);
-  margin-bottom: 22px;
-  transition: all .3s;
 }
-.service-card:hover .service-icon { background: rgba(169,196,232,0.12); box-shadow: 0 0 24px rgba(169,196,232,0.2); }
-.service-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; color: var(--text-0); letter-spacing: -0.01em; }
-.service-card p { font-size: 0.9rem; color: var(--text-1); line-height: 1.65; }
-.card-number {
-  position: absolute;
-  bottom: 22px; right: 26px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-2);
+.carousel-cover-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
-.wide-card { grid-column: span 1; }
+.carousel-cover-icon {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  width: 60px; height: 60px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(6px);
+  color: #eaf1fb;
+  transition: transform .4s var(--ease);
+}
+.carousel-card.is-active .carousel-cover-icon { transform: scale(1.08) translateY(-3px); }
+.carousel-cover-glow { position: absolute; inset: 0; filter: blur(50px); opacity: 0.32; }
+.carousel-body { padding: 24px 22px 26px; text-align: left; }
+.carousel-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--text-0); }
+.carousel-body p {
+  font-size: 0.85rem;
+  color: var(--text-1);
+  line-height: 1.6;
+  margin-bottom: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.carousel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--grad-main);
+  color: #fff;
+  transition: all .25s var(--ease-smooth);
+}
+.carousel-card.is-active .carousel-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -8px rgba(77,116,184,0.6); }
+
+.carousel-arrow {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-1);
+  cursor: pointer;
+  transition: all .25s var(--ease-smooth);
+  box-shadow: 0 8px 24px -10px rgba(16,26,48,0.15);
+  z-index: 4;
+}
+.carousel-arrow:hover { border-color: rgba(169,196,232,0.4); color: var(--cyan); transform: translateY(-2px); }
+.carousel-arrow:disabled { opacity: 0.35; cursor: default; transform: none; }
+.carousel-arrow:disabled:hover { border-color: var(--line); color: var(--text-1); }
+
+.carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.carousel-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--line);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all .25s;
+}
+.carousel-dot.is-active { background: var(--cyan); width: 22px; border-radius: 4px; }
+
+@media (max-width: 720px) {
+  .carousel-card { flex-basis: 240px; width: 240px; }
+  .carousel-arrow { width: 38px; height: 38px; }
+}
 
 /* ============================================
    SECURITY
@@ -899,10 +978,14 @@ p { margin: 0; }
 .cover-2 { background: linear-gradient(160deg, #031420, #04060d); }
 .cover-3 { background: linear-gradient(160deg, #0a1f3a, #04060d); }
 .cover-4 { background: linear-gradient(160deg, #0c1830, #04060d); }
+.cover-5 { background: linear-gradient(160deg, #0b1230, #04060d); }
+.cover-6 { background: linear-gradient(160deg, #071b33, #04060d); }
 .glow-blue { background: #4d74b8; }
 .glow-cyan { background: #a9c4e8; }
 .glow-violet { background: #2c4a76; }
 .glow-amber { background: #6f93c6; }
+.glow-royal { background: #3f5ad1; }
+.glow-teal { background: #3b6ea5; }
 .work-body { padding: 28px 24px; }
 .work-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .work-type { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); }
@@ -1111,6 +1194,30 @@ p { margin: 0; }
 }
 .social-btn:hover { border-color: rgba(169,196,232,0.3); color: var(--cyan); }
 
+/* Footer — dark theme */
+.footer {
+  background: #0a1228;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer .logo-text {
+  background: linear-gradient(135deg, #ffffff 0%, #a9c4e8 55%, #6f93c6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.footer-top { border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer-brand p { color: rgba(231,237,247,0.55); }
+.footer-col-title { color: rgba(231,237,247,0.4); }
+.footer-col ul a { color: rgba(231,237,247,0.75); }
+.footer-col ul a:hover { color: #8fb0e8; }
+.footer-bottom { color: rgba(231,237,247,0.45); }
+.footer .social-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(231,237,247,0.75);
+}
+.footer .social-btn:hover { border-color: rgba(169,196,232,0.5); color: #a9c4e8; }
+
 /* ============================================
    TILT CARDS
 ============================================ */
@@ -1137,7 +1244,6 @@ p { margin: 0; }
    RESPONSIVE
 ============================================ */
 @media (max-width: 1100px) {
-  .service-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-layout { grid-template-columns: 1fr; }
   .footer-top { grid-template-columns: 1fr 1fr; }
 }
@@ -1172,13 +1278,13 @@ p { margin: 0; }
   :root { --section-pad: 72px; }
   .hero { padding: 120px 22px 60px; }
   .section { padding: var(--section-pad) 22px; }
-  .service-grid { grid-template-columns: 1fr; }
   .stat-div { display: none; }
   .stats-bar { gap: 10px; }
   .stat { min-width: 100px; padding: 0 16px; }
   .contact-form-wrap { padding: 30px 24px; }
   .footer-top { grid-template-columns: 1fr; }
   .footer { padding: 40px 22px; }
+  .carousel-arrow { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
@@ -1225,22 +1331,22 @@ p { margin: 0; }
     <div class="orbit-ring-2"></div>
     <div class="cube-wrap">
       <div class="cube-face face-front">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="4" stroke="#4d74b8" stroke-width="1.5"/><path d="M10 18l5 5 7-10" stroke="#a9c4e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="4" stroke="#1c2b6b" stroke-width="1.5"/><path d="M10 18l5 5 7-10" stroke="#3f5ad1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="cube-face face-back">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="10" stroke="#4d74b8" stroke-width="1.5"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4" stroke="#a9c4e8" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="10" stroke="#1c2b6b" stroke-width="1.5"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4" stroke="#3f5ad1" stroke-width="1.5" stroke-linecap="round"/></svg>
       </div>
       <div class="cube-face face-right">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M12 8h16l6 8-6 8H12L6 16z" stroke="#4d74b8" stroke-width="1.5"/><path d="M20 24v8M16 32h8" stroke="#a9c4e8" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M12 8h16l6 8-6 8H12L6 16z" stroke="#1c2b6b" stroke-width="1.5"/><path d="M20 24v8M16 32h8" stroke="#3f5ad1" stroke-width="1.5" stroke-linecap="round"/></svg>
       </div>
       <div class="cube-face face-left">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="8" y="12" width="24" height="16" rx="3" stroke="#4d74b8" stroke-width="1.5"/><path d="M14 16l3 4-3 4M20 24h6" stroke="#a9c4e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="8" y="12" width="24" height="16" rx="3" stroke="#1c2b6b" stroke-width="1.5"/><path d="M14 16l3 4-3 4M20 24h6" stroke="#3f5ad1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="cube-face face-top">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M8 20l12-12 12 12M12 20v12h16V20" stroke="#4d74b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M8 20l12-12 12 12M12 20v12h16V20" stroke="#1c2b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="cube-face face-bottom">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="14" cy="14" r="4" stroke="#4d74b8" stroke-width="1.5"/><circle cx="26" cy="14" r="4" stroke="#4d74b8" stroke-width="1.5"/><circle cx="20" cy="26" r="4" stroke="#a9c4e8" stroke-width="1.5"/><path d="M18 14h4M17.2 17.8l-1.8 3.6M22.8 17.8l1.8 3.6" stroke="#4d74b8" stroke-width="1" stroke-linecap="round"/></svg>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="14" cy="14" r="4" stroke="#1c2b6b" stroke-width="1.5"/><circle cx="26" cy="14" r="4" stroke="#1c2b6b" stroke-width="1.5"/><circle cx="20" cy="26" r="4" stroke="#3f5ad1" stroke-width="1.5"/><path d="M18 14h4M17.2 17.8l-1.8 3.6M22.8 17.8l1.8 3.6" stroke="#1c2b6b" stroke-width="1" stroke-linecap="round"/></svg>
       </div>
     </div>
   </div>
@@ -1251,22 +1357,22 @@ p { margin: 0; }
     <div class="orbit-ring-2"></div>
     <div class="cube-wrap">
       <div class="cube-face face-front">
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="4" stroke="#4d74b8" stroke-width="1.5"/><path d="M10 18l5 5 7-10" stroke="#a9c4e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="4" stroke="#1c2b6b" stroke-width="1.5"/><path d="M10 18l5 5 7-10" stroke="#3f5ad1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="cube-face face-back">
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="10" stroke="#4d74b8" stroke-width="1.5"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4" stroke="#a9c4e8" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="10" stroke="#1c2b6b" stroke-width="1.5"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4" stroke="#3f5ad1" stroke-width="1.5" stroke-linecap="round"/></svg>
       </div>
       <div class="cube-face face-right">
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><path d="M12 8h16l6 8-6 8H12L6 16z" stroke="#4d74b8" stroke-width="1.5"/><path d="M20 24v8M16 32h8" stroke="#a9c4e8" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><path d="M12 8h16l6 8-6 8H12L6 16z" stroke="#1c2b6b" stroke-width="1.5"/><path d="M20 24v8M16 32h8" stroke="#3f5ad1" stroke-width="1.5" stroke-linecap="round"/></svg>
       </div>
       <div class="cube-face face-left">
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect x="8" y="12" width="24" height="16" rx="3" stroke="#4d74b8" stroke-width="1.5"/><path d="M14 16l3 4-3 4M20 24h6" stroke="#a9c4e8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect x="8" y="12" width="24" height="16" rx="3" stroke="#1c2b6b" stroke-width="1.5"/><path d="M14 16l3 4-3 4M20 24h6" stroke="#3f5ad1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="cube-face face-top">
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><path d="M8 20l12-12 12 12M12 20v12h16V20" stroke="#4d74b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><path d="M8 20l12-12 12 12M12 20v12h16V20" stroke="#1c2b6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="cube-face face-bottom">
-        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="14" cy="14" r="4" stroke="#4d74b8" stroke-width="1.5"/><circle cx="26" cy="14" r="4" stroke="#4d74b8" stroke-width="1.5"/><circle cx="20" cy="26" r="4" stroke="#a9c4e8" stroke-width="1.5"/><path d="M18 14h4M17.2 17.8l-1.8 3.6M22.8 17.8l1.8 3.6" stroke="#4d74b8" stroke-width="1" stroke-linecap="round"/></svg>
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="14" cy="14" r="4" stroke="#1c2b6b" stroke-width="1.5"/><circle cx="26" cy="14" r="4" stroke="#1c2b6b" stroke-width="1.5"/><circle cx="20" cy="26" r="4" stroke="#3f5ad1" stroke-width="1.5"/><path d="M18 14h4M17.2 17.8l-1.8 3.6M22.8 17.8l1.8 3.6" stroke="#1c2b6b" stroke-width="1" stroke-linecap="round"/></svg>
       </div>
     </div>
   </div>
@@ -1338,79 +1444,111 @@ p { margin: 0; }
       <p class="section-sub">From MVPs to enterprise systems full-stack, AI-ready, and built to grow.</p>
     </div>
 
-    <div class="service-grid">
-      <article class="service-card tilt-card" data-reveal>
-        <div class="tilt-card-inner">
-          <div class="service-icon">
-            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="2" y="4" width="22" height="16" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M7 10l3 3-3 3M12 16h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Web Development</h3>
-          <p>Responsive, high-performance web applications built for scale. From startup MVPs to enterprise portals always pixel-perfect and production-ready.</p>
-          <div class="tag-row"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div>
-          <div class="card-number">01</div>
-        </div>
-      </article>
+    <div class="services-carousel" data-reveal>
+      <button class="carousel-arrow" id="carouselPrev" aria-label="Previous service">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
 
-      <article class="service-card tilt-card" data-reveal>
-        <div class="tilt-card-inner">
-          <div class="service-icon">
-            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="7" y="2" width="12" height="22" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M10 20h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="13" cy="7" r="1.5" fill="currentColor"/></svg>
-          </div>
-          <h3>Mobile Development</h3>
-          <p>Cross-platform apps with native-quality UX. We build for iOS and Android from fitness trackers to complex data-driven enterprise apps.</p>
-          <div class="tag-row"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span><span class="tag">Firebase</span></div>
-          <div class="card-number">02</div>
-        </div>
-      </article>
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carouselTrack">
+          <article class="carousel-card" data-index="0">
+            <div class="carousel-cover cover-1">
+              <div class="carousel-cover-glow glow-royal"></div>
+              <div class="carousel-cover-grid"></div>
+              <div class="carousel-cover-icon">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="2" y="4" width="22" height="16" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M7 10l3 3-3 3M12 16h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div class="carousel-body">
+              <h3>Web Development</h3>
+              <p>Responsive, high-performance web applications built for scale from startup MVPs to enterprise portals, always production-ready.</p>
+              <a href="#contact" class="carousel-cta">Get in touch</a>
+            </div>
+          </article>
 
-      <article class="service-card tilt-card" data-reveal>
-        <div class="tilt-card-inner">
-          <div class="service-icon">
-            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M13 2v3M13 21v3M2 13h3M21 13h3M4.9 4.9l2.1 2.1M18.9 18.9l2.1 2.1M4.9 21.1l2.1-2.1M18.9 7.1l2.1-2.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          </div>
-          <h3>AI &amp; Automation</h3>
-          <p>LLM-powered tools, RAG pipelines, and workflow automation that eliminate repetitive work and surface real intelligence from your data.</p>
-          <div class="tag-row"><span class="tag">OpenAI</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Python</span></div>
-          <div class="card-number">03</div>
-        </div>
-      </article>
+          <article class="carousel-card" data-index="1">
+            <div class="carousel-cover cover-2">
+              <div class="carousel-cover-glow glow-teal"></div>
+              <div class="carousel-cover-grid"></div>
+              <div class="carousel-cover-icon">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="7" y="2" width="12" height="22" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M10 20h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="13" cy="7" r="1.5" fill="currentColor"/></svg>
+              </div>
+            </div>
+            <div class="carousel-body">
+              <h3>Mobile Development</h3>
+              <p>Cross-platform apps with native-quality UX for iOS and Android, from fitness trackers to complex data-driven enterprise apps.</p>
+              <a href="#contact" class="carousel-cta">Get in touch</a>
+            </div>
+          </article>
 
-      <article class="service-card tilt-card" data-reveal>
-        <div class="tilt-card-inner">
-          <div class="service-icon">
-            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 9.5C4 6.5 6.5 4 9.5 4h7C19.5 4 22 6.5 22 9.5v7c0 3-2.5 5.5-5.5 5.5h-7C6.5 22 4 19.5 4 16.5v-7z" stroke="currentColor" stroke-width="1.4"/><path d="M8 13l3 3 7-7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>UI/UX Design</h3>
-          <p>Interfaces people genuinely enjoy using. Grounded in user research, built with precision so design and code are never out of sync.</p>
-          <div class="tag-row"><span class="tag">Figma</span><span class="tag">Prototyping</span><span class="tag">Design Systems</span><span class="tag">A11y</span></div>
-          <div class="card-number">04</div>
-        </div>
-      </article>
+          <article class="carousel-card" data-index="2">
+            <div class="carousel-cover cover-3">
+              <div class="carousel-cover-glow glow-royal"></div>
+              <div class="carousel-cover-grid"></div>
+              <div class="carousel-cover-icon">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M13 2v3M13 21v3M2 13h3M21 13h3M4.9 4.9l2.1 2.1M18.9 18.9l2.1 2.1M4.9 21.1l2.1-2.1M18.9 7.1l2.1-2.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="carousel-body">
+              <h3>AI &amp; Automation</h3>
+              <p>LLM-powered tools, RAG pipelines, and workflow automation that eliminate repetitive work and surface real intelligence from your data.</p>
+              <a href="#contact" class="carousel-cta">Get in touch</a>
+            </div>
+          </article>
 
-      <article class="service-card tilt-card" data-reveal>
-        <div class="tilt-card-inner">
-          <div class="service-icon">
-            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 2L4 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7L13 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Cloud &amp; DevOps</h3>
-          <p>CI/CD pipelines, containerization, and cloud-native deployments that keep your product available, fast, and costs under control.</p>
-          <div class="tag-row"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Terraform</span></div>
-          <div class="card-number">05</div>
-        </div>
-      </article>
+          <article class="carousel-card" data-index="3">
+            <div class="carousel-cover cover-4">
+              <div class="carousel-cover-glow glow-teal"></div>
+              <div class="carousel-cover-grid"></div>
+              <div class="carousel-cover-icon">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 9.5C4 6.5 6.5 4 9.5 4h7C19.5 4 22 6.5 22 9.5v7c0 3-2.5 5.5-5.5 5.5h-7C6.5 22 4 19.5 4 16.5v-7z" stroke="currentColor" stroke-width="1.4"/><path d="M8 13l3 3 7-7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div class="carousel-body">
+              <h3>UI/UX Design</h3>
+              <p>Interfaces people genuinely enjoy using grounded in user research, built with precision so design and code are never out of sync.</p>
+              <a href="#contact" class="carousel-cta">Get in touch</a>
+            </div>
+          </article>
 
-      <article class="service-card tilt-card" data-reveal>
-        <div class="tilt-card-inner">
-          <div class="service-icon">
-            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="3" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.4"/><path d="M8 13h10M13 8v10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          </div>
-          <h3>API &amp; Backend</h3>
-          <p>Robust REST and GraphQL APIs, microservices, and data architectures built for the demands of modern, high-traffic production systems.</p>
-          <div class="tag-row"><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">FastAPI</span><span class="tag">Microservices</span></div>
-          <div class="card-number">06</div>
+          <article class="carousel-card" data-index="4">
+            <div class="carousel-cover cover-5">
+              <div class="carousel-cover-glow glow-royal"></div>
+              <div class="carousel-cover-grid"></div>
+              <div class="carousel-cover-icon">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 2L4 7v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V7L13 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div class="carousel-body">
+              <h3>Cloud &amp; DevOps</h3>
+              <p>CI/CD pipelines, containerization, and cloud-native deployments that keep your product available, fast, and costs under control.</p>
+              <a href="#contact" class="carousel-cta">Get in touch</a>
+            </div>
+          </article>
+
+          <article class="carousel-card" data-index="5">
+            <div class="carousel-cover cover-6">
+              <div class="carousel-cover-glow glow-teal"></div>
+              <div class="carousel-cover-grid"></div>
+              <div class="carousel-cover-icon">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="3" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.4"/><path d="M8 13h10M13 8v10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="carousel-body">
+              <h3>API &amp; Backend</h3>
+              <p>Robust REST and GraphQL APIs, microservices, and data architectures built for the demands of modern, high-traffic production systems.</p>
+              <a href="#contact" class="carousel-cta">Get in touch</a>
+            </div>
+          </article>
         </div>
-      </article>
+      </div>
+
+      <button class="carousel-arrow" id="carouselNext" aria-label="Next service">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
+
+    <div class="carousel-dots" id="carouselDots"></div>
   </div>
 </section>
 
@@ -1988,6 +2126,51 @@ p { margin: 0; }
     });
   }
 
+  /* Services carousel */
+  const track = document.getElementById('carouselTrack');
+  if (track) {
+    const cards = Array.from(track.children);
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    const dotsWrap = document.getElementById('carouselDots');
+    let active = Math.min(1, cards.length - 1);
+
+    cards.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', `Go to service ${i + 1}`);
+      dot.addEventListener('click', () => { active = i; render(); });
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function render() {
+      const viewport = track.parentElement;
+      cards.forEach((card, i) => {
+        card.classList.toggle('is-active', i === active);
+        card.classList.toggle('is-adjacent', Math.abs(i - active) === 1);
+      });
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === active));
+      prevBtn.disabled = active === 0;
+      nextBtn.disabled = active === cards.length - 1;
+
+      const cardEl = cards[active];
+      const cardCenter = cardEl.offsetLeft + cardEl.offsetWidth / 2;
+      const translate = viewport.clientWidth / 2 - cardCenter;
+      track.style.transform = `translateX(${translate}px)`;
+    }
+
+    prevBtn.addEventListener('click', () => { if (active > 0) { active--; render(); } });
+    nextBtn.addEventListener('click', () => { if (active < cards.length - 1) { active++; render(); } });
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        if (i !== active && !card.querySelector('a').matches(':hover')) { active = i; render(); }
+      });
+    });
+    window.addEventListener('resize', render);
+    render();
+  }
+
   /* Contact form — EmailJS */
   if (window.emailjs) {
     emailjs.init('nBzofd5kE32D4Cpx-');
@@ -2010,6 +2193,7 @@ p { margin: 0; }
       .then(() => {
         formView.style.display = 'none';
         formSuccess.classList.add('visible');
+        alert('Message sent! Thanks for reaching out — ETECHZY. will get back to you within 24 hours.');
       })
       .catch((err) => {
         submitBtn.innerHTML = '<span>Send Message</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l10 0M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
